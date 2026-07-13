@@ -558,12 +558,12 @@ function mostrarCredencial(data, andSwitch){
   const guardUrl = GUARD_URL + '?id=' + encodeURIComponent(data.id);
   card.innerHTML = `
     <div class="credPrint">
-      <img src="" class="logoCred" style="max-width:90px;margin-bottom:6px;">
-      <h2>CREDENCIAL DE RETIRO</h2>
-      ${data.foto ? `<img src="${data.foto}" style="width:90px;height:90px;object-fit:cover;border-radius:10px;margin:8px 0;border:1px solid #ddd;">` : ''}
-      <div style="font-size:15px;font-weight:700;margin:4px 0;">${data.responsable || '-'}</div>
-      <div id="qr_${data.id}" style="display:flex;justify-content:center;margin:10px 0;"></div>
-      <div style="font-size:11px;color:#111;font-weight:700;letter-spacing:1px;font-family:monospace;margin-top:2px;">${data.id}</div>
+      <img src="" class="logoCred" style="max-width:55px;margin-bottom:4px;">
+      <h2 style="font-size:13px;margin:2px 0;letter-spacing:0.3px;">CREDENCIAL DE RETIRO</h2>
+      ${data.foto ? `<img src="${data.foto}" style="width:120px;height:140px;object-fit:cover;border-radius:6px;margin:8px 0 6px;border:1px solid #ddd;">` : ''}
+      <div id="qr_${data.id}" style="display:flex;justify-content:center;margin:6px 0 4px;"></div>
+      <div style="font-size:14px;font-weight:700;margin:4px 0 2px;">${data.responsable || '-'}</div>
+      <div style="font-size:9px;color:#444;font-weight:700;letter-spacing:1.5px;font-family:monospace;">${data.id}</div>
     </div>
     <div class="noprint" style="max-width:380px;margin:14px auto 0;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:14px;font-size:13px;">
       <b>Detalle completo (solo visible en la app):</b>
@@ -595,7 +595,7 @@ function mostrarCredencial(data, andSwitch){
   // Mostrar el QR en tamaño visual reducido aunque la resolución interna sea alta (mejor nitidez al imprimir)
   setTimeout(()=>{
     const qrImg = document.querySelector(`#qr_${data.id} img, #qr_${data.id} canvas`);
-    if(qrImg){ qrImg.style.width = '160px'; qrImg.style.height = '160px'; }
+    if(qrImg){ qrImg.style.width = '110px'; qrImg.style.height = '110px'; }
   }, 50);
   card.querySelector('.logoCred').src = LOGO_DATA_URI;
   if(data.historial && data.historial.length){
