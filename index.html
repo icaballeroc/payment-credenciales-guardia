@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PAYMENT · Credenciales de Retiro de Equipos</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
@@ -14,8 +14,15 @@
     --green:#1fa463; --green-bg:#103324; --red:#e0445b; --red-bg:#3a1620;
   }
   *{box-sizing:border-box;}
+
+[data-theme="light"]{
+  --bg:#f0f5fb; --card:#ffffff; --card2:#f4f8fd; --border:#dce6f0;
+  --text:#0c1929; --muted:#5a7490; --accent:#0d9488;
+  --green:#16a34a; --green-bg:rgba(22,163,74,.07); --red:#dc2626; --red-bg:rgba(220,38,38,.07);
+}
+
   body{
-    margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    margin:0; font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
     background:var(--bg); color:var(--text); min-height:100vh;
   }
   .wrap{max-width:760px; margin:0 auto; padding:20px;}
@@ -154,6 +161,8 @@ button:active{ transform:scale(0.97); }
 .list-item:hover{ border-color:var(--accent); }
 /* ============ FIN MEJORAS UI ============ */
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="wrap" id="loginScreen">
@@ -175,7 +184,7 @@ button:active{ transform:scale(0.97); }
 </div>
 
 <div class="wrap" id="appScreen" style="display:none;">
-  <h1>🖥️ Credenciales de Retiro de Equipos</h1>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;"><h1 style="font-size:17px;">🖥️ Credenciales de Retiro</h1><button onclick="toggleTheme()" style="padding:6px 12px;border-radius:20px;background:var(--card2);border:1.5px solid var(--border);color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;" id="themeBtn">🌙 Oscuro</button></div>
   <div class="sub">Generá credenciales QR con estado de autorización para retiro de computadoras</div>
 
   <div id="presenceBar" style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card2);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;min-height:36px;">
@@ -360,7 +369,7 @@ function buscarInventario(){
   const q = document.getElementById('invSearch').value.trim().toLowerCase();
   const cont = document.getElementById('invResults');
   if(q.length < 2){ cont.innerHTML = ''; return; }
-  const hits = INVENTARIO.filter(it =>
+  const hits = INVENTARIO_CACHE.filter(it =>
     (it.serie && it.serie.toLowerCase().includes(q)) ||
     (it.inv && it.inv.toLowerCase().includes(q)) ||
     (it.resp && it.resp.toLowerCase().includes(q))
@@ -534,7 +543,17 @@ async function crearCredencial(){
   document.getElementById('fotoPreviewWrap').style.display = 'none';
   fotoBase64 = '';
   mostrarCredencial(data, true);
-  renderLista();
+  function toggleTheme(){
+  const html=document.documentElement;
+  const next=html.dataset.theme==='dark'?'light':'dark';
+  html.dataset.theme=next;
+  localStorage.setItem('it_theme',next);
+  const btn=document.getElementById('themeBtn');
+  if(btn) btn.textContent=next==='dark'?'🌙 Oscuro':'☀️ Claro';
+}
+const _t=localStorage.getItem('it_theme');
+if(_t){document.documentElement.dataset.theme=_t;const b=document.getElementById('themeBtn');if(b)b.textContent=_t==='dark'?'🌙 Oscuro':'☀️ Claro';}
+renderLista();
 }
 
 function val(id){ return document.getElementById(id).value.trim(); }
